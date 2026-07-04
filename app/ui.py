@@ -10,18 +10,19 @@ from pathlib import Path
 from tkinter import BOTH, END, BooleanVar, StringVar, Tk, filedialog, messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
 
+from app import get_app_title
 from app.ilspy import AppState, LANGUAGES, build_command, detect_tool, find_option, format_command, load_help
 from app.worker import cancel_process, install_or_update_ilspy, run_process
 
-APP_NAME = "ILSpy — декомпилятор C#"
+APP_NAME = get_app_title()
 
 
 class App:
     def __init__(self, root: Tk) -> None:
         self.root = root
         self.root.title(APP_NAME)
-        self.root.geometry("1100x760")
-        self.root.minsize(920, 620)
+        self.root.geometry("1600x760")
+        self.root.minsize(1600, 720)
         self.events: queue.Queue[tuple[str, object]] = queue.Queue()
         self.process: subprocess.Popen[str] | None = None
         self.worker: threading.Thread | None = None

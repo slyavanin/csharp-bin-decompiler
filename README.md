@@ -42,6 +42,39 @@
 - .NET SDK;
 - установленный `ilspycmd` или возможность установить его из интерфейса.
 
+## Установка
+
+1. Установите системные зависимости:
+
+```bash
+sudo apt install python3-tk
+```
+
+2. Установите `ilspycmd`:
+
+```bash
+dotnet tool install --global ilspycmd
+```
+
+Если `ilspycmd` уже установлен, используйте:
+
+```bash
+dotnet tool update --global ilspycmd
+```
+
+3. Установите приложение из репозитория:
+
+```bash
+python3 -m pip install .
+```
+
+Для разработки можно использовать editable-установку:
+
+```bash
+python3 -m pip install -e .
+```
+
+
 ## Запуск
 
 Через модуль:
@@ -50,10 +83,10 @@
 python3 -m app
 ```
 
-Через GUI-скрипт после установки пакета:
+Через установленную команду:
 
 ```bash
-csharp_decompiler
+./csharp_bin_decompiler
 ```
 
 Пример для Ubuntu/Kubuntu:
